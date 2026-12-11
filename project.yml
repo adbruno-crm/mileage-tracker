@@ -1,0 +1,57 @@
+name: MileageTracker
+options:
+  bundleIdPrefix: com.coastridge
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Paste your Google OAuth *iOS* client ID here to enable "Send to Google Sheets".
+    # Example: 1234567890-abcdefg.apps.googleusercontent.com   (see README)
+    GOOGLE_CLIENT_ID: ""
+targets:
+  MileageTracker:
+    type: application
+    platform: iOS
+    sources:
+      - Sources/MileageTracker
+    info:
+      path: Sources/MileageTracker/Info.plist
+      properties:
+        CFBundleDisplayName: Mileage
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIBackgroundModes:
+          - location
+        NSLocationWhenInUseUsageDescription: Mileage uses your location to record the drives you take for work.
+        NSLocationAlwaysAndWhenInUseUsageDescription: Choose Always so Mileage can record drives automatically while the app is closed.
+        GoogleClientID: $(GOOGLE_CLIENT_ID)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.coastridge.mileage
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1"
+  MileageTrackerTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests/MileageTrackerTests
+    dependencies:
+      - target: MileageTracker
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.coastridge.mileage.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  MileageTracker:
+    build:
+      targets:
+        MileageTracker: all
+        MileageTrackerTests: [test]
+    test:
+      targets:
+        - MileageTrackerTests
